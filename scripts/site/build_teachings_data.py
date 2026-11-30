@@ -77,11 +77,11 @@ GROUPS = [
 # (group, short label, statement, detail, refs, topic id, diagram mode, notes [Father, Son, Spirit, centre])
 T = [
     (0, 'God is One', 'God is One', 'There is only one true God, not three Gods.', 'Deut. 6:4; Isa. 45:5; 1 Cor. 8:4', 1003, 'one', ['is God', 'is God', 'is God', 'one']),
-    (0, 'God is Spirit', 'God is Spirit', 'God is not inherently a material or bodily being.', 'John 4:24; Luke 24:39', 538, 'one', ['', '', '', 'Spirit']),
+    (0, 'God is Spirit', 'God is Spirit', 'God is not inherently a material or bodily being.', 'John 4:24; Luke 24:39; 1 Tim. 1:17', 538, 'one', ['', '', '', 'Spirit']),
     (0, 'Eternal', 'God is Eternal', 'God has no beginning or end.', 'Ps. 90:2; Rev. 1:8', 232, 'one', ['', '', '', 'eternal']),
     (0, 'Uncreated', 'God is Uncreated', 'God exists independently of creation.', 'Acts 17:24–25; John 1:3', 183, 'one', ['', '', '', 'uncreated']),
     (0, 'Immutable', 'God is Immutable', 'God’s divine nature does not change.', 'Mal. 3:6; James 1:17', 228, 'one', ['', '', '', 'unchanging']),
-    (0, 'Invisible', 'God is Invisible', 'The divine essence cannot be seen by physical eyes.', '1 Tim. 1:17; John 1:18', 1054, 'one', ['', '', '', 'invisible']),
+    (0, 'All-knowing', 'God is All-knowing', 'God knows all things, and the Father, the Son and the Holy Spirit each know all things as the one God.', 'Ps. 147:5; Matt. 11:27; John 21:17; 1 Cor. 2:10–11', 40, 'one', ['', '', '', 'all-knowing']),
     (0, 'Omnipresent', 'God is Omnipresent', 'God is not limited by physical space.', 'Ps. 139:7–10; Jer. 23:24', 729, 'one', ['', '', '', 'everywhere']),
     (0, 'Indivisible', 'God is Indivisible', 'God’s essence is not divided into parts.', 'Deut. 6:4; John 10:30', 995, 'one', ['', '', '', 'no parts']),
     (0, 'One essence', 'God has one divine essence', 'The three Persons possess the same undivided divine being.', 'John 10:30; Heb. 1:3', 284, 'notthree', ['Person', 'Person', 'Person', 'one being']),
@@ -154,7 +154,11 @@ DETAILS = {
 # Notes for teachings that could seem to contradict one another: (heading, text, related teaching).
 TWO_WILLS = ('Father, Son, and Holy Spirit share one divine will. In becoming human, the Son also assumed a human will. '
              'Jesus’ prayer in Gethsemane expresses His human obedience to the Father, not disagreement within God’s divine will.')
+DAY_AND_HOUR = ('All-knowing, and the day and hour',
+                'In Mark 13:32 Jesus says that no one knows the day or hour of His return, “nor the Son, but only the Father.” '
+                'He spoke there as a man, in the human mind He took when He became one of us. As God, the Son knows all things with the Father and the Spirit.')
 TEACHING_NOTES = {
+    6: (*DAY_AND_HOUR, 43),
     28: ('One divine will, and Jesus’ human will', TWO_WILLS, 35),
     35: ('One divine will, and Jesus’ human will', TWO_WILLS, 28),
 }
@@ -166,7 +170,7 @@ CAPTIONS = {
     3: 'The unbroken circle: God has no beginning and no end.',
     4: 'The arrow runs one way. Creation depends on God, and God depends on nothing He made.',
     5: 'The double circle stands for a nature that does not change.',
-    6: 'The divine essence cannot be seen with physical eyes. The Son makes the Father known.',
+    6: 'Each Person knows all things, with the one mind of the one God. Nothing is hidden from Him.',
     7: 'The circles spread outward: God fills every place and no place contains Him.',
     8: 'One undivided being. The Persons are not three pieces of God.',
     9: 'Solid lines: each Person is God. Dashed lines: no Person is another. One being, three Persons.',
