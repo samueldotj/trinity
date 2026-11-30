@@ -19,6 +19,7 @@ const FORMS: Record<string, string[]> = {
   immutable: ['immutable'],
   omnipresent: ['omnipresent', 'omnipresence'],
   omniscient: ['omniscient', 'omniscience', 'all-knowing'],
+  omnipotent: ['omnipotent', 'omnipotence', 'all-powerful', 'almighty'],
   indivisible: ['indivisible', 'divine simplicity'],
   coeternal: ['coeternal'],
   coequal: ['coequal'],

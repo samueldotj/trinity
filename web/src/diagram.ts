@@ -3,7 +3,7 @@
 export function spec(n: number): any {
   // hi: Persons lit (F S P G); spk: [which Persons join the centre, label]; e: [from, to, label, arrows '>' '<' '<>' '', kind]
   // kinds: is (solid dark), not (dashed grey), rel (blue arrow), eq (solid grey)
-  // ring: eternal (a straight line, not a circle) | spirit | unchanging | knowing | everywhere | single; box: a thing outside God; split: Son shown as God and man
+  // ring: eternal (a straight line, not a circle) | spirit | unchanging | knowing | everywhere | single | power; box: a thing outside God; split: Son shown as God and man
   const not3 = [['F', 'S', 'is not', '', 'not'], ['F', 'P', 'is not', '', 'not'], ['S', 'P', 'is not', '', 'not']];
   const eq3 = (l) => [['F', 'S', l, '', 'eq'], ['F', 'P', l, '', 'eq'], ['S', 'P', l, '', 'eq']];
   const S = {
@@ -14,8 +14,8 @@ export function spec(n: number): any {
     5: { hi: 'G', spk: ['FSP', 'is'], ring: 'unchanging', n: { G: 'unchanging' } },
     6: { hi: 'FSPG', spk: ['FSP', 'knows all'], ring: 'knowing', n: { G: 'all-knowing' } },
     7: { hi: 'G', spk: ['FSP', 'is'], ring: 'everywhere', n: { G: 'everywhere' } },
-    8: { hi: 'G', spk: ['FSP', 'is'], ring: 'single', n: { G: 'no parts' } },
-    9: { hi: 'FSPG', spk: ['FSP', 'is'], e: not3, n: { F: 'Person', S: 'Person', P: 'Person', G: 'one being' } },
+    8: { hi: 'FSPG', spk: ['FSP', 'almighty'], ring: 'power', n: { G: 'all-powerful' } },
+    9: { hi: 'FSPG', spk: ['FSP', 'whole God'], ring: 'single', n: { G: 'no parts' } },
     10: { hi: 'FG', spk: ['F', 'is God'] },
     11: { hi: 'SG', spk: ['S', 'is God'] },
     12: { hi: 'PG', spk: ['P', 'is God'] },
@@ -145,9 +145,10 @@ export function draw(n: number, fallbackNotes: string[], caption = '', compact =
     unchanging: [[250, 'border: 6px double #33449A;']],
     knowing: [[250, 'border: 3px solid #33449A;']],
     everywhere: [[150, 'border: 2px solid rgba(51,68,154,0.35);', 228], [190, 'border: 2px solid rgba(51,68,154,0.25);', 228], [228, 'border: 2px solid rgba(51,68,154,0.15);', 228]],
-    single: [[250, 'border: 7px solid #1B1E27;']]
+    single: [[250, 'border: 7px solid #1B1E27;']],
+    power: [[250, 'border: 4px solid #E8A33C;']]
   };
-  const RLABEL = { eternal: 'no beginning · no end', spirit: 'no body · no parts', unchanging: 'does not change', knowing: 'nothing is hidden', everywhere: 'not limited by space', single: 'one, undivided' };
+  const RLABEL = { eternal: 'no beginning · no end', spirit: 'no body · no parts', unchanging: 'does not change', knowing: 'nothing is hidden', everywhere: 'not limited by space', single: 'one, undivided', power: 'nothing too hard for Him' };
   const notes = Object.assign({ F: fallbackNotes[0] || '', S: fallbackNotes[1] || '', P: fallbackNotes[2] || '', G: fallbackNotes[3] || '' }, sp.n || {});
   if (!sp.n && sp.spk) { notes.F = notes.S = notes.P = ''; }
   // The Son's fill is a shade darker than the brand orange (#C2581B, 4.46:1 with white) so white text passes.
