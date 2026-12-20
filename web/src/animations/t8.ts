@@ -28,7 +28,7 @@ function godIsAllPowerful(): string {
     { label: 'Maker of all', at: 0, caption: 'He made the heavens and the earth by His great power. Nothing is too difficult for Him.' },
     { label: 'All things possible', at: 0.22, caption: 'With man this is impossible, but with God all things are possible.' },
     { label: 'The Son upholds all', at: 0.46, caption: 'The Son upholds all things by His powerful word.' },
-    { label: 'One almighty power', at: 0.72, caption: 'The Spirit comes as the power of the Most High: three Persons, one all-powerful God.' },
+    { label: 'One almighty power', at: 0.72, caption: 'The Spirit comes with the power of the Most High: three Persons, one all-powerful God.' },
   ], `<svg class="anim-svg" viewBox="0 -24 600 504" role="img" aria-label="Animation: God at the centre, and from Him come the sun, the stars, the earth and the mountains, made by His great power. A person pushes against a boulder: what is impossible for us is possible with God. The Son appears, holding up the world: He upholds all things by His powerful word. The Father and the Holy Spirit appear, the Spirit as the power of the Most High, and all three are joined to the centre: one almighty power, one all-powerful God.">
       <line class="a-ray" x1="252" y1="184" x2="139" y2="101" pathLength="1" stroke-dasharray="1 1" stroke="#33449A" stroke-width="3" stroke-linecap="round"></line>
       <line class="a-ray" x1="348" y1="184" x2="461" y2="101" pathLength="1" stroke-dasharray="1 1" stroke="#33449A" stroke-width="3" stroke-linecap="round"></line>

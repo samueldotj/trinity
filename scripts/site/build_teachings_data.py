@@ -86,7 +86,7 @@ T = [
     (0, 'All-powerful', 'God is All-powerful', 'God can do all that He wills, and the Father, the Son and the Holy Spirit share the one almighty power.', 'Jer. 32:17; Matt. 19:26; Heb. 1:3; Luke 1:35', 165, 'one', ['', '', '', 'all-powerful']),
     (0, 'Indivisible', 'God is Indivisible', 'God is one undivided being, not made of parts; the Father, the Son and the Holy Spirit each have the whole of it.', 'Deut. 6:4; John 10:30; Heb. 1:3', 995, 'one', ['', '', '', 'no parts']),
     (1, 'The Father is God', 'The Father is God', '', 'John 6:27; 1 Cor. 8:6', 338, 'father', ['is God', '', '', '']),
-    (1, 'The Son is God', 'The Son is God', '', 'John 1:1; John 20:28; Heb. 1:8', 1027, 'son', ['', 'is God', '', '']),
+    (1, 'The Son is God', 'The Son is God', '', 'John 1:1, 14, 17–18; John 20:28; Heb. 1:8', 1027, 'son', ['', 'is God', '', '']),
     (1, 'The Spirit is God', 'The Holy Spirit is God', '', 'Acts 5:3–4; 1 Cor. 3:16; 6:19', 1006, 'holy', ['', '', 'is God', '']),
     (1, 'Distinct Persons', 'The Father, Son, and Holy Spirit are distinct Persons', '', 'Matt. 3:16–17; John 14:16–17', 1002, 'three', ['Person', 'Person', 'Person', '']),
     (1, 'Father ≠ Son', 'The Father is not the Son', '', 'John 17:1–5; John 8:17–18', 1020, 'fs', ['not the Son', 'not the Father', '', '']),
@@ -97,38 +97,38 @@ T = [
     (1, 'Coequal', 'The three Persons are coequal in deity', 'None is inferior in divine nature.', 'John 5:23; Phil. 2:6; Matt. 28:19', 1005, 'all', ['equal', 'equal', 'equal', '']),
     (1, 'Exactly three', 'There are exactly three divine Persons', 'Not three manifestations of one Person.', 'Matt. 28:19; 2 Cor. 13:14', 246, 'three', ['1', '2', '3', '']),
     (2, 'In one another', 'The Persons mutually indwell one another', 'This is called perichoresis.', 'John 14:10–11; 17:21', 215, 'indwell', ['in Son, Spirit', 'in Father', 'in Father, Son', '']),
-    (2, 'Eternally Father', 'The Father is eternally Father', 'Fatherhood is not a temporary role.', 'John 17:5, 24', 1014, 'father', ['always Father', '', '', '']),
+    (2, 'Eternally Father', 'The Father is eternally Father', 'Fatherhood is not a temporary role.', 'John 17:5, 24; Rom. 8:15', 1014, 'father', ['always Father', '', '', '']),
     (2, 'Eternally begotten', 'The Son is eternally begotten of the Father', 'Begotten, not created.', 'John 1:14, 18; 5:26', 984, 'fsline', ['begets', 'begotten', '', '']),
     (2, 'The Spirit proceeds', 'The Holy Spirit eternally proceeds from the Father and the Son', 'The Spirit proceeds from the Father and the Son together, as from one source.', 'John 15:26; 16:14–15; Gal. 4:6', 1032, 'fpline', ['', '', 'proceeds', '']),
     (2, 'Relations of origin', 'The Persons are distinguished by eternal relations of origin', 'Not by different divine natures.', 'John 1:18; 15:26', 510, 'three', ['unbegotten', 'begotten', 'proceeds', 'one nature']),
-    (2, 'The Father loves the Son', 'The Father loves the Son eternally', '', 'John 17:24', 60, 'fsline', ['loves', 'loved', '', '']),
-    (2, 'Shared glory', 'The Son eternally shares the Father’s glory', '', 'John 17:5', 1107, 'fsline', ['glory', 'glory', '', '']),
+    (2, 'The Father loves the Son', 'The Father loves the Son eternally', '', 'John 17:24; 14:31', 60, 'fsline', ['loves', 'loved', '', '']),
+    (2, 'Shared glory', 'The Son eternally shares the Father’s glory', '', 'John 17:5, 22', 1107, 'fsline', ['glory', 'glory', '', '']),
     (2, 'One will', 'The three Persons have one divine will', 'Not three competing wills: the Son never pleads against the Father or calms an angry Father.', 'John 5:19; 16:26–27; Rom. 8:32–34; Luke 22:42', 553, 'one', ['', '', '', 'one will']),
     (2, 'Working as one', 'The three Persons act inseparably in divine works', 'Particular works are still attributed to particular Persons.', 'John 5:19; 1 Cor. 12:4–6', 1011, 'works', ['from', 'through', 'in', 'one work']),
-    (2, 'None more divine', 'No Person is more divine than another', 'The Father is not a greater God than the Son or Spirit.', 'John 5:23; Phil. 2:6', 286, 'all', ['equal', 'equal', 'equal', '']),
-    (3, 'Father sends Son', 'The Father sends the Son', '', 'John 3:17; Gal. 4:4', 1055, 'fsline', ['sends', 'sent', '', '']),
-    (3, 'Sending the Spirit', 'The Father and Son send the Holy Spirit', '', 'John 14:26; 15:26; 16:7', 1009, 'sends', ['sends', 'sends', 'sent', '']),
-    (3, 'Son reveals Father', 'The Son reveals the Father', '', 'John 1:18; 14:9', 558, 'fsline', ['revealed', 'reveals', '', '']),
-    (3, 'Spirit glorifies Son', 'The Holy Spirit glorifies the Son', '', 'John 16:13–14', 57, 'spline', ['', 'glorified', 'glorifies', '']),
+    (2, 'None more divine', 'No Person is more divine than another', 'The Father is “greater” as the One who sends, not a greater God than the Son or Spirit.', 'John 14:28; Phil. 2:6–7; John 5:23', 286, 'all', ['equal', 'equal', 'equal', '']),
+    (3, 'Father sends Son', 'The Father sends the Son', '', 'John 3:16–17; Gal. 4:4', 1055, 'fsline', ['sends', 'sent', '', '']),
+    (3, 'Sending the Spirit', 'The Father and Son send the Holy Spirit', '', 'John 14:26; 15:26; 16:7; Acts 2:33', 1009, 'sends', ['sends', 'sends', 'sent', '']),
+    (3, 'Son reveals Father', 'The Son reveals the Father', '', 'John 1:18; 14:9–10', 558, 'fsline', ['revealed', 'reveals', '', '']),
+    (3, 'Spirit glorifies Son', 'The Holy Spirit glorifies the Son', '', 'John 16:12–14', 57, 'spline', ['', 'glorified', 'glorifies', '']),
     (3, 'Son prays', 'The Son prays to the Father', 'Their personal distinction is real.', 'John 17:1–5; Luke 22:42', 296, 'fsline', ['hears', 'prays', '', '']),
-    (3, 'Father speaks', 'The Father speaks to the Son', '', 'Matt. 3:17; John 12:28', 433, 'fsline', ['speaks', 'beloved Son', '', '']),
-    (3, 'Spirit is personal', 'The Holy Spirit speaks, teaches, and wills', 'He is not merely an impersonal force.', 'Acts 13:2; John 14:26; 1 Cor. 12:11', 348, 'holy', ['', '', 'speaks, wills', '']),
-    (3, 'Creation', 'Creation is the work of the one Triune God', '', 'Gen. 1:1–2; John 1:3; Col. 1:16', 562, 'works', ['', '', '', 'creates']),
-    (3, 'Salvation', 'Salvation is the work of the Father, Son, and Holy Spirit', '', 'Eph. 1:3–14; 1 Pet. 1:2', 1012, 'works', ['chooses', 'redeems', 'seals', 'saves']),
+    (3, 'Father speaks', 'The Father speaks to the Son', '', 'Luke 3:22; John 12:28', 433, 'fsline', ['speaks', 'beloved Son', '', '']),
+    (3, 'Spirit is personal', 'The Holy Spirit speaks, teaches, and wills', 'He is not merely an impersonal force.', 'Acts 13:2; John 14:26; 1 Cor. 12:6, 11', 348, 'holy', ['', '', 'speaks, wills', '']),
+    (3, 'Creation', 'Creation is the work of the one Triune God', '', 'Gen. 1:1–2; John 1:3; Col. 1:16; 1 Cor. 8:6', 562, 'works', ['', '', '', 'creates']),
+    (3, 'Salvation', 'Salvation is the work of the Father, Son, and Holy Spirit', '', 'Eph. 1:4, 7, 13–14; 1 Pet. 1:2', 1012, 'works', ['chooses', 'redeems', 'seals', 'saves']),
     (3, 'Baptism', 'Baptism identifies believers with the Father, Son, and Holy Spirit', '', 'Matt. 28:19', 556, 'all', ['the name', 'the name', 'the name', '']),
-    (4, 'Only the Son', 'Only the Son became incarnate', 'Not the Father or the Holy Spirit.', 'John 1:14; Gal. 4:4', 1010, 'son', ['', 'became man', '', '']),
+    (4, 'Only the Son', 'Only the Son became incarnate', 'Not the Father or the Holy Spirit.', 'John 1:14; Gal. 4:4; Luke 1:35', 1010, 'son', ['', 'became man', '', '']),
     (4, 'Still fully God', 'The Son remained fully God when He became man', '', 'Col. 2:9; Phil. 2:6–8', 505, 'son', ['', 'God and man', '', '']),
     (4, 'Two natures', 'Jesus Christ has two natures, divine and human, united in one Person', '', 'John 1:14; Heb. 2:14–17', 1024, 'son', ['', 'two natures', '', '']),
-    (4, 'Created and eternal', 'The Son’s human nature is created, but His divine nature is eternal', '', 'Luke 1:35; John 1:1–3', 559, 'son', ['', 'eternal + human', '', '']),
+    (4, 'Humanity taken in time', 'The eternal Son took a human nature in time', '', 'Luke 1:35; John 1:1–3', 559, 'son', ['', 'eternal + human', '', '']),
     (4, 'Who suffered', 'The Father did not suffer or die on the cross', 'The incarnate Son suffered and died according to His humanity.', '1 Pet. 3:18; John 19:30', 987, 'son', ['', 'suffered as man', '', '']),
-    (4, 'Nature unchanged', 'The incarnation did not change the divine nature', '', 'Heb. 13:8; Phil. 2:6–8', 1023, 'son', ['', 'unchanged', '', '']),
+    (4, 'Nature unchanged', 'The incarnation did not change the divine nature', '', 'Heb. 13:8; Phil. 2:6–8; Luke 24:39', 1023, 'son', ['', 'unchanged', '', '']),
 ]
 
 
 
 # Short descriptions for teachings whose list entry had none (editable in the app).
 DETAILS = {
-    10: 'The Father is fully God, the source of all things and the one to whom Jesus prays.',
+    10: 'The Father is fully God, the source of all creation and the One to whom Jesus prays.',
     11: 'Jesus, the Son, is fully God, not a created being or a lesser god.',
     12: 'The Holy Spirit is fully God, not just a force or influence coming from God.',
     13: 'Father, Son and Spirit are three real Persons, each distinct from the others, yet one God.',
@@ -156,7 +156,7 @@ TWO_WILLS = ('Father, Son, and Holy Spirit share one divine will. In becoming hu
              'Jesus’ prayer in Gethsemane expresses His human obedience to the Father, not disagreement within God’s divine will.')
 DAY_AND_HOUR = ('All-knowing, and the day and hour',
                 'In Mark 13:32 Jesus says that no one knows the day or hour of His return, “nor the Son, but only the Father.” '
-                'He spoke there as a man, in the human mind He took when He became one of us. As God, the Son knows all things with the Father and the Spirit.')
+                'He spoke there as a man, in the human mind He took when He became one of us; Luke 2:52 says that as a man Jesus “grew in wisdom.” As God, the Son knows all things with the Father and the Spirit.')
 TEACHING_NOTES = {
     6: (*DAY_AND_HOUR, 43),
     28: ('One divine will, and Jesus’ human will', TWO_WILLS, 35),
@@ -167,7 +167,7 @@ TEACHING_NOTES = {
 CAPTIONS = {
     1: 'Each Person is God, and all three are the one God at the centre. There are not three Gods.',
     2: 'God is Spirit. The dotted circle holds no body and no material parts.',
-    3: 'The unbroken circle: God has no beginning and no end.',
+    3: 'The line runs on past both ends: God has no beginning and no end.',
     4: 'The arrow runs one way. Creation depends on God, and God depends on nothing He made.',
     5: 'The double circle stands for a nature that does not change.',
     6: 'Each Person knows all things with the one mind of the one God, not three minds. Nothing is hidden from Him.',

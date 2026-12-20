@@ -27,11 +27,11 @@ const wave = (y: number) => `<path d="M150,${y} q25,-10 50,0 t50,0 t50,0 t50,0 t
 
 function distinctPersons(): string {
   return frame(13, 30000, [
-    { label: 'Three real Whos', at: 0, caption: 'A Person is who someone is: Father, Son and Spirit are three real “Whos.”' },
+    { label: 'Three real Persons', at: 0, caption: 'A Person is who someone is: Father, Son and Spirit are three real Persons.' },
     { label: 'At the Jordan', at: 0.22, caption: 'At once: the Son rises from the water, the Spirit descends, the Father speaks.' },
     { label: 'Not one actor', at: 0.46, caption: 'Not one Person taking turns as Father, Son, Spirit, like an actor in masks.' },
     { label: 'Distinct, one God', at: 0.72, caption: 'Truly different from each other, yet not three Gods: each is the whole of God.' },
-  ], `<svg class="anim-svg" viewBox="0 -24 600 504" role="img" aria-label="Animation: the Father, the Son and the Holy Spirit appear side by side, each a real Who. At the Jordan the Son comes up out of the water, the Spirit descends on Him like a dove, and the Father speaks from heaven: My beloved Son. One actor changing masks, Father, then Son, then Spirit, is struck out. The three Persons stand apart, each joined to the others by is not, around the one God.">
+  ], `<svg class="anim-svg" viewBox="0 -24 600 504" role="img" aria-label="Animation: the Father, the Son and the Holy Spirit appear side by side, each a real Person. At the Jordan the Son comes up out of the water, the Spirit descends on Him like a dove, and the Father speaks from heaven: My beloved Son. One actor changing masks, Father, then Son, then Spirit, is struck out. The three Persons stand apart, each joined to the others by is not, around the one God.">
       <g class="a-water">${wave(418)}${wave(436)}</g>
       <g transform="translate(300,330)"><g class="a-json">
         <circle r="48" fill="#AE4C17"></circle>

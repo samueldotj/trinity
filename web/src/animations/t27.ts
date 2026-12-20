@@ -9,9 +9,9 @@ function sonSharesGlory(): string {
   return frame(27, 30000, [
     { label: 'Before the world', at: 0, caption: 'Before the world existed, the Son already had glory with the Father.' },
     { label: 'Not earned or borrowed', at: 0.22, caption: 'He did not receive it later, earn it or borrow it: He has always shared it.' },
-    { label: 'Given to no creature', at: 0.46, caption: 'God gives His glory to no creature: the Son is not made, nor a lesser God.' },
+    { label: 'Given to no other', at: 0.46, caption: 'God will not give His glory to another: the Son, who shares it, is no creature.' },
     { label: 'Hidden, never lost', at: 0.72, caption: 'As man, His glory was hidden behind a humble life, but it was never lost.' },
-  ], `<svg class="anim-svg" viewBox="0 -24 600 504" role="img" aria-label="Animation: the Father and the Son, each shining with the same glory, joined by one glory. A time line shows that glory already there before the world begins. Labels saying the Son received it later, earned it or borrowed it are struck out: He has always shared it. An arrow passing God’s glory to a creature is struck out. Then a plain veil, His human life, covers the Son, but His glory still shines round it: hidden, never lost.">
+  ], `<svg class="anim-svg" viewBox="0 -24 600 504" role="img" aria-label="Animation: the Father and the Son, each shining with the same glory, joined by one glory. A time line shows that glory already there before the world begins. Labels saying the Son received it later, earned it or borrowed it are struck out: He has always shared it. An arrow passing God’s own glory to another is struck out. Then a plain veil, His human life, covers the Son, but His glory still shines round it: hidden, never lost.">
       <g transform="translate(170,180)"><g class="a-glow"><circle r="72" fill="#E8A33C" fill-opacity="0.18" stroke="#E8A33C" stroke-width="3"></circle></g></g>
       <g transform="translate(430,180)"><g class="a-glow"><circle r="72" fill="#E8A33C" fill-opacity="0.18" stroke="#E8A33C" stroke-width="3"></circle></g></g>
       <g class="a-link">
@@ -47,10 +47,10 @@ function sonSharesGlory(): string {
       <g transform="translate(300,410)"><g class="a-always"><rect x="-75" y="-15" width="150" height="30" rx="15" fill="#FFFFFF" stroke="#33449A"></rect><text y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#33449A" ${P}>always shared</text></g></g>
       <line class="a-giftarrow" x1="300" y1="204" x2="300" y2="326" stroke="#E8A33C" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"></line>
       <path class="a-giftarrow" d="M291,324 L300,338 L309,324 Z" fill="#E8A33C"></path>
-      <g class="a-giftlabel"><text x="316" y="276" font-size="14" font-weight="600" fill="#4A5168" ${P}>to a creature?</text></g>
+      <g class="a-giftlabel"><text x="316" y="276" font-size="14" font-weight="600" fill="#4A5168" ${P}>to another?</text></g>
       <line class="a-giftstrike" x1="272" y1="294" x2="328" y2="244" pathLength="1" stroke-dasharray="1 1" stroke="#B3261E" stroke-width="6" stroke-linecap="round"></line>
       <g transform="translate(300,410)"><g class="a-creature"><circle cy="-50" r="10" fill="#A39782"></circle><path d="M-15,-37 Q0,-42 15,-37 L17,-14 L9,-14 L8,0 L2,0 L0,-12 L-2,0 L-8,0 L-9,-14 L-17,-14 Z" fill="#A39782"></path></g></g>
-      <g transform="translate(300,448)"><g class="a-nocreature"><rect x="-112" y="-15" width="224" height="30" rx="15" fill="#FFFFFF" stroke="#33449A"></rect><text y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#33449A" ${P}>His glory to no creature</text></g></g>
+      <g transform="translate(300,448)"><g class="a-nocreature"><rect x="-112" y="-15" width="224" height="30" rx="15" fill="#FFFFFF" stroke="#33449A"></rect><text y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#33449A" ${P}>His glory to no other</text></g></g>
       <g transform="translate(430,180)"><g class="a-veil">
         <rect x="-80" y="-84" width="160" height="168" rx="14" fill="#EFE9DD" fill-opacity="0.55" stroke="#A39782" stroke-width="2"></rect>
         <text y="-62" text-anchor="middle" font-size="13" font-weight="600" fill="#5A4F3C" ${P}>as man</text>

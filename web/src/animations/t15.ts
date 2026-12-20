@@ -37,7 +37,7 @@ const figure = (x: number) =>
 function sonNotSpirit(): string {
   return frame(15, 30000, [
     { label: 'Another Advocate', at: 0, caption: 'Jesus promises “another Advocate”: the Spirit is someone other than Jesus.' },
-    { label: 'Sends and testifies', at: 0.22, caption: 'The Son sends the Spirit, and the Spirit testifies about Him: two Persons.' },
+    { label: 'Sends the Spirit', at: 0.22, caption: 'The Son sends the Spirit: the One who sends is not the One who is sent.' },
     { label: 'Neither is greater', at: 0.46, caption: 'Both are fully God: not different kinds of God, and neither one greater.' },
     { label: 'Begotten, proceeds', at: 0.72, caption: 'The Son is begotten of the Father; the Spirit proceeds from Father and Son.' },
   ], `<svg class="anim-svg" viewBox="0 -24 600 504" role="img" aria-label="Animation: the Son, the disciples’ Advocate, stands beside the Spirit, another Advocate, both helping the disciples. The Son sends the Spirit, and the Spirit testifies about the Son. The two stand on a level beam: the beam tips at greater and another kind, which are struck out, and it comes level, both fully God. The Father appears above: the Son is begotten of Him, the Spirit proceeds from the Father and from the Son, and a dashed line between the Son and the Spirit says is not.">

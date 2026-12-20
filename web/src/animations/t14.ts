@@ -21,7 +21,7 @@ const badge = (x: number, y: number, n: string, delay: string) =>
 
 function fatherNotSon(): string {
   return frame(14, 30000, [
-    { label: 'Begets and begotten', at: 0, caption: 'The Father is the One who begets; the Son is begotten. The roles cannot swap.' },
+    { label: 'Begets and begotten', at: 0, caption: 'The Father is the One who begets; the Son is begotten. The relations cannot swap.' },
     { label: 'Prays to the Father', at: 0.22, caption: 'Jesus prays to the Father as “You,” asking for the glory He had “with” Him.' },
     { label: 'Two witnesses', at: 0.46, caption: 'Jesus counts Himself and the Father as two witnesses: two distinct Persons.' },
     { label: 'Distinct, not separate', at: 0.72, caption: 'Distinct, not separate: not two Gods, for each has the one divine essence.' },
@@ -36,7 +36,7 @@ function fatherNotSon(): string {
       ${pill('a-begetlabel', 300, 170, 84, 'begets', '#33449A', '#33449A')}
       ${pill('a-role', 150, 262, 90, 'begets', '#2E5AAC', '#22437F', ' style="--dx: 70px"')}
       ${pill('a-role', 450, 262, 104, 'begotten', '#AE4C17', '#7E3A10', ' style="--dx: -70px"')}
-      <g transform="translate(300,336)"><g class="a-noswap"><rect x="-104" y="-15" width="208" height="30" rx="15" fill="#FBEAEA" stroke="#B3261E"></rect><text y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#9B1C1C" ${P}>roles cannot be swapped</text></g></g>
+      <g transform="translate(300,336)"><g class="a-noswap"><rect x="-104" y="-15" width="208" height="30" rx="15" fill="#FBEAEA" stroke="#B3261E"></rect><text y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#9B1C1C" ${P}>relations cannot swap</text></g></g>
       <line class="a-wline" x1="182" y1="224" x2="240" y2="344" stroke="#33449A" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 8"></line>
       <line class="a-wline" x1="418" y1="224" x2="360" y2="344" stroke="#33449A" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 8"></line>
       ${pill('a-witness', 130, 262, 96, 'witness', '#33449A', '#33449A')}
