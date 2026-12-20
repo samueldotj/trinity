@@ -2,13 +2,13 @@ import { frame, F, P } from './frame';
 import './t28.css';
 
 // ---------- Teaching 28: The three Persons have one divine will ----------
-// 30 seconds: one will at the centre of the one God; three separate wishes struck out; each Person flows
+// 30 seconds: one will at the centre of the one God; three separate wishes (a Son pleading, a Father to calm) struck out; each Person flows
 // into the one will, which goes out as one purpose; the Son’s human will swings round to follow it.
 
 function oneDivineWill(): string {
   return frame(28, 30000, [
     { label: 'One will in God', at: 0, caption: 'A will is the power to choose and want; it belongs to God’s one essence.' },
-    { label: 'Not three wishes', at: 0.22, caption: 'Not three with their own wishes who must agree, bargain or overrule.' },
+    { label: 'Not three wishes', at: 0.22, caption: 'Not three with their own wishes: no Son pleading against the Father, no Father to calm.' },
     { label: 'Each in His own way', at: 0.46, caption: 'They share one divine will, though each Person wills in His own way.' },
     { label: 'A human will too', at: 0.72, caption: 'As man, the Son also took a human will, always freely following the divine.' },
   ], `<svg class="anim-svg" viewBox="0 -24 600 504" role="img" aria-label="Animation: the Father, the Son and the Holy Spirit joined to God at the centre, where the one divine will is. The Persons drift apart, each with a separate wish pointing a different way, and a label asking whether three wills must agree; all of this is struck out. The Persons come back, each flowing in His own colour into the one will, which goes out as one arrow: one will, one purpose. Beside the Son a smaller arrow, His human will, swings round to point the same way.">

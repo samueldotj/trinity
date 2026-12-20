@@ -19,7 +19,7 @@ irv_path = Path(bsb_path).with_name('irv.txt')
 irv = load_bible(irv_path) if irv_path.exists() else {}
 
 ABBR = {'Gen.': 'Genesis', 'Deut.': 'Deuteronomy', 'Ps.': 'Psalm', 'Isa.': 'Isaiah', 'Jer.': 'Jeremiah',
-        'Mal.': 'Malachi', 'Matt.': 'Matthew', 'Luke': 'Luke', 'John': 'John', 'Acts': 'Acts',
+        'Mal.': 'Malachi', 'Matt.': 'Matthew', 'Luke': 'Luke', 'John': 'John', 'Acts': 'Acts', 'Rom.': 'Romans',
         '1 Cor.': '1 Corinthians', '2 Cor.': '2 Corinthians', 'Gal.': 'Galatians', 'Eph.': 'Ephesians',
         'Phil.': 'Philippians', 'Col.': 'Colossians', '1 Tim.': '1 Timothy', 'Heb.': 'Hebrews',
         'James': 'James', '1 Pet.': '1 Peter', 'Rev.': 'Revelation'}
@@ -27,7 +27,7 @@ MAP_BOOK = {'Psalm': 'Psalms'}  # verse map spelling
 # Book names as the Tamil IRV spells them.
 BOOK_TA = {'Genesis': 'ஆதியாகமம்', 'Deuteronomy': 'உபாகமம்', 'Psalm': 'சங்கீதம்', 'Isaiah': 'ஏசாயா',
            'Jeremiah': 'எரேமியா', 'Malachi': 'மல்கியா', 'Matthew': 'மத்தேயு', 'Luke': 'லூக்கா', 'John': 'யோவான்',
-           'Acts': 'அப்போஸ்தலர்', '1 Corinthians': '1 கொரிந்தியர்', '2 Corinthians': '2 கொரிந்தியர்',
+           'Acts': 'அப்போஸ்தலர்', 'Romans': 'ரோமர்', '1 Corinthians': '1 கொரிந்தியர்', '2 Corinthians': '2 கொரிந்தியர்',
            'Galatians': 'கலாத்தியர்', 'Ephesians': 'எபேசியர்', 'Philippians': 'பிலிப்பியர்', 'Colossians': 'கொலோசெயர்',
            '1 Timothy': '1 தீமோத்தேயு', 'Hebrews': 'எபிரெயர்', 'James': 'யாக்கோபு', '1 Peter': '1 பேதுரு',
            'Revelation': 'வெளிப்படுத்தின விசேஷம்'}
@@ -103,7 +103,7 @@ T = [
     (2, 'Relations of origin', 'The Persons are distinguished by eternal relations of origin', 'Not by different divine natures.', 'John 1:18; 15:26', 510, 'three', ['unbegotten', 'begotten', 'proceeds', 'one nature']),
     (2, 'The Father loves the Son', 'The Father loves the Son eternally', '', 'John 17:24', 60, 'fsline', ['loves', 'loved', '', '']),
     (2, 'Shared glory', 'The Son eternally shares the Father’s glory', '', 'John 17:5', 1107, 'fsline', ['glory', 'glory', '', '']),
-    (2, 'One will', 'The three Persons have one divine will', 'Not three competing divine wills.', 'John 5:19; 10:30', 553, 'one', ['', '', '', 'one will']),
+    (2, 'One will', 'The three Persons have one divine will', 'Not three competing wills: the Son never pleads against the Father or calms an angry Father.', 'John 5:19; 16:26–27; Rom. 8:32–34; Luke 22:42', 553, 'one', ['', '', '', 'one will']),
     (2, 'Working as one', 'The three Persons act inseparably in divine works', 'Particular works are still attributed to particular Persons.', 'John 5:19; 1 Cor. 12:4–6', 1011, 'works', ['from', 'through', 'in', 'one work']),
     (2, 'None more divine', 'No Person is more divine than another', 'The Father is not a greater God than the Son or Spirit.', 'John 5:23; Phil. 2:6', 286, 'all', ['equal', 'equal', 'equal', '']),
     (3, 'Father sends Son', 'The Father sends the Son', '', 'John 3:17; Gal. 4:4', 1055, 'fsline', ['sends', 'sent', '', '']),
@@ -192,7 +192,7 @@ CAPTIONS = {
     25: 'Only these relations tell the Persons apart. The nature in the centre is one and the same.',
     26: 'The Father has loved the Son from before the world began.',
     27: 'The glory runs both ways: the Son shared it with the Father before the world existed.',
-    28: 'All three share the one will at the centre, not three wills side by side.',
+    28: 'All three share the one will at the centre. The Son does not plead against it, and the Father needs no calming.',
     29: 'Every work is from the Father, through the Son, in the Spirit, and it is one act of the one God.',
     30: 'Each is God to the same degree. The Father is not a greater God.',
     31: 'The Father sends the Son into the world.',
