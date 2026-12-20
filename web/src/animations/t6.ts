@@ -28,7 +28,7 @@ function godIsAllKnowing(): string {
     { label: 'Nothing is hidden', at: 0, caption: 'His understanding has no limit: God knows every star, every person and every heart.' },
     { label: 'All at once', at: 0.22, caption: 'He knows what was, what is and what is to come, all at once. He never learns and is never surprised.' },
     { label: 'Father and Son', at: 0.46, caption: 'No one knows the Son except the Father, and no one knows the Father except the Son.' },
-    { label: 'One mind', at: 0.72, caption: 'The Spirit searches all things, even the deep things of God: three Persons, one all-knowing God.' },
+    { label: 'One mind', at: 0.72, caption: 'The Spirit knows the thoughts of God from within: three Persons, one divine mind.' },
   ], `<svg class="anim-svg" viewBox="0 -24 600 504" role="img" aria-label="Animation: God at the centre, with lines of knowledge reaching out to stars, people and a heart: nothing is hidden from Him. A line of time appears, from what was, through now, to what is to come, and all three are lit at once: God knows them together. The Father and the Son appear, joined by a two-way arrow: each knows the other fully. The Holy Spirit appears and searches the deep things of God, and all three are joined to the centre: one mind, one all-knowing God.">
       <line class="a-ray" x1="258" y1="182" x2="128" y2="86" stroke="#33449A" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 8"></line>
       <line class="a-ray" x1="342" y1="182" x2="472" y2="86" stroke="#33449A" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 8"></line>

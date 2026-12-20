@@ -85,6 +85,7 @@ TEACHING_SCHEMA = {
 # Points particular teachings must make, beyond the general instructions.
 MUST = {
     1: "This is the first teaching. Make plain early that God is one in essence (what God is) and three in Person (who God is), so the reader has the words essence, nature and person from the start; include all three in terms.",
+    6: "Make one divine mind an explicit point: a mind belongs to God’s one essence, so the three Persons are not three minds that compare notes or keep things from one another; each knows all things in His own way with the one mind. Rule out the Son having to tell the Father something He did not know. Use 1 Cor. 2:11 (a man’s own spirit knows his thoughts) to show the Spirit knows God’s thoughts from within, not as a second mind.",
     9: "Distinguish essence/being (one) from Person (three) carefully, and say that three Persons does not mean three beings.",
     13: "Say clearly what “Person” means here and that it does not mean three separate beings or three Gods.",
     20: "Contrast this with the idea that one Person merely appears in three roles or modes.",
