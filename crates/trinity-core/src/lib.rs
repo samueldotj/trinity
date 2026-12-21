@@ -421,26 +421,42 @@ fn question(id: &str) -> Result<Value, String> {
 
 // ---------- heresies ----------
 
-/// The heresies page: every entry, with the title of each teaching it denies.
+/// Resolve both kinds of teaching links for the Heresies page.
 fn heresies() -> Value {
     let mut out = heresies_data().clone();
     let titles: HashMap<u64, Value> = teachings()["teachings"].as_array().into_iter().flatten()
         .filter_map(|t| Some((t["n"].as_u64()?, json!({ "n": t["n"], "short": t["short"], "title": t["title"], "title_ta": t["title_ta"] }))))
         .collect();
     for h in out["heresies"].as_array_mut().into_iter().flatten() {
-        let denied: Vec<Value> = h["denies"].as_array().into_iter().flatten()
-            .filter_map(|n| titles.get(&n.as_u64()?).cloned())
-            .collect();
-        h["denies"] = Value::Array(denied);
+        for field in ["denies", "qualified"] {
+            let links = h[field].as_array().into_iter().flatten()
+                .filter_map(|n| titles.get(&n.as_u64()?).cloned())
+                .collect();
+            h[field] = Value::Array(links);
+        }
     }
     out
 }
 
-/// The heresies that deny teaching `n`, in the page's order: `{ id, name, year, name_ta, year_ta }` each.
-fn heresies_denying(n: u64) -> Vec<Value> {
+/// Keep the historical order and distinguish qualified agreement from denial.
+fn heresies_for_teaching(n: u64) -> Vec<Value> {
+    let key = n.to_string();
     heresies_data()["heresies"].as_array().into_iter().flatten()
-        .filter(|h| h["denies"].as_array().is_some_and(|d| d.iter().any(|x| x.as_u64() == Some(n))))
-        .map(|h| json!({ "id": h["id"], "name": h["name"], "year": h["year"], "name_ta": h["name_ta"], "year_ta": h["year_ta"] }))
+        .filter_map(|h| {
+            let includes = |field: &str| h[field].as_array().is_some_and(|ns| ns.iter().any(|x| x == n));
+            let qualified = includes("qualified");
+            if !qualified && !includes("denies") {
+                return None;
+            }
+            let mut link = json!({
+                "id": h["id"], "name": h["name"], "year": h["year"],
+                "name_ta": h["name_ta"], "year_ta": h["year_ta"], "qualified": qualified,
+            });
+            if let Some(reason) = h["reasons"].get(&key) {
+                link["reason"] = reason.clone();
+            }
+            Some(link)
+        })
         .collect()
 }
 
@@ -470,7 +486,7 @@ fn teachings_with_edits() -> Value {
             edited.insert(key.replace(":ta", "_ta"), json!(was_edited));
         }
         t["edited"] = Value::Object(edited);
-        t["heresies"] = Value::Array(heresies_denying(n));
+        t["heresies"] = Value::Array(heresies_for_teaching(n));
     }
     for (field, suffix) in [("glossary", ""), ("glossary_ta", ":ta")] {
         if let Some(gl) = out.get_mut(field).and_then(Value::as_object_mut) {
@@ -670,6 +686,46 @@ mod tests {
 
     fn p(pairs: &[(&str, &str)]) -> Params {
         pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
+    }
+
+    #[test]
+    fn teaching_links_distinguish_denials_and_qualified_agreement() {
+        let lessons = handle("teachings", &p(&[])).unwrap();
+        let entries = handle("heresies", &p(&[])).unwrap();
+        for (id, denied, qualified) in [
+            ("jehovahs-witnesses", 26, 7),
+            ("oneness-pentecostalism", 20, 12),
+        ] {
+            let entry = entries["heresies"].as_array().unwrap().iter().find(|h| h["id"] == id).unwrap();
+            let reasons = entry["reasons"].as_object().unwrap();
+            assert_eq!(reasons.len(), denied + qualified);
+            for (field, count) in [("denies", denied), ("qualified", qualified)] {
+                let links = entry[field].as_array().unwrap();
+                assert_eq!(links.len(), count);
+                assert!(links.windows(2).all(|w| w[0]["n"].as_u64() < w[1]["n"].as_u64()));
+                for link in links {
+                    let n = link["n"].as_u64().unwrap();
+                    let lesson = &lessons["teachings"][n as usize - 1];
+                    assert_eq!(link["title"], lesson["title"]);
+                    assert_eq!(link["title_ta"], lesson["title_ta"]);
+                    let h = lesson["heresies"].as_array().unwrap().iter().find(|h| h["id"] == id).unwrap();
+                    assert_eq!(h["qualified"], field == "qualified", "{id} on {n}");
+                    assert_eq!(h["reason"], reasons[&n.to_string()]);
+                    for lang in ["en", "ta"] {
+                        assert!(!s(&h["reason"][lang]).trim().is_empty(), "{id} on {n} in {lang}");
+                    }
+                }
+            }
+            for n in [1, 3, 8, 33] {
+                assert!(!heresies_for_teaching(n).iter().any(|h| h["id"] == id));
+            }
+        }
+        let mixed = heresies_for_teaching(11);
+        assert!(mixed.iter().any(|h| h["id"] == "jehovahs-witnesses" && h["qualified"] == false));
+        assert!(mixed.iter().any(|h| h["id"] == "oneness-pentecostalism" && h["qualified"] == true));
+        let both = heresies_for_teaching(40);
+        assert_eq!(both.len(), 2);
+        assert!(both.iter().all(|h| h["qualified"] == true));
     }
 
     #[test]

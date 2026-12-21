@@ -26,8 +26,11 @@ interface Teaching {
   detail_ta?: string;
   edited?: { caption: boolean; detail: boolean; meaning?: boolean; support?: boolean; detail_ta?: boolean; meaning_ta?: boolean; support_ta?: boolean };
   topic: { id: number; title: string; theme: string; q: number };
-  /** Heresies that deny this teaching, from the Heresies page. */
-  heresies?: { id: string; name: string; year?: string; name_ta?: string; year_ta?: string }[];
+  /** Both denials and qualified agreements, in historical order. */
+  heresies?: {
+    id: string; name: string; year?: string; name_ta?: string; year_ta?: string;
+    qualified: boolean; reason?: Record<Lang, string>;
+  }[];
 }
 /** A heresy as the Heresies page has it: the presentation shows what it taught in a bubble. */
 interface HeresyEntry {
@@ -48,6 +51,35 @@ function titleIn(t: Teaching, lang: Lang): { text: string; ta: boolean } {
 }
 /** `lang="ta"` for an element holding Tamil text. */
 const taAttr = (ta: boolean) => (ta ? ' lang="ta"' : '');
+
+function qualifiedLabel(lang: Lang) {
+  return lang === 'ta' ? 'நிபந்தனையுடன் உடன்பாடு' : 'Qualified agreement';
+}
+
+function heresyList(cur: Teaching, lang: Lang) {
+  const { heresies } = cur;
+  if (!heresies?.length) return '';
+  const ta = lang === 'ta';
+  const group = (qualified: boolean, heading: string) => {
+    const entries = heresies.filter((h) => !!h.qualified === qualified);
+    if (!entries.length) return '';
+    const id = qualified ? 'qualified-h' : 'denied-h';
+    return `<h2 id="${id}" class="small-caps${qualified ? ' qualified' : ''}">${heading}</h2>
+      <ul aria-labelledby="${id}">${entries.map((h) => {
+        const x = heresyIn(h, lang);
+        const link = `<a href="${href('heresies', { h: h.id, t: cur.n, lang })}"${taAttr(x.ta)}>${esc(x.name)}</a>`;
+        const reason = h.reason?.[lang];
+        return reason
+          ? `<li class="with-reason">${link}<p class="teaching-reason">${esc(reason)}</p></li>`
+          : `<li>${link}</li>`;
+      }).join('')}</ul>`;
+  };
+  return `<section class="denied-by" lang="${lang}" aria-labelledby="${heresies.some((h) => !h.qualified) ? 'denied-h' : 'qualified-h'}">
+    ${group(false, ta ? 'இந்தப் போதனையை மறுக்கும் வேதப்புரட்டுகள்' : 'Heresies that deny this teaching')}
+    ${group(true, qualifiedLabel(lang))}
+    <a class="denied-all" href="${href('heresies', { t: cur.n, lang })}">${ta ? 'ஒவ்வொன்றும் என்ன போதிக்கிறது என்று வாசியுங்கள் →' : 'Read what each one teaches →'}</a>
+  </section>`;
+}
 
 let lastShown = '';
 
@@ -180,11 +212,7 @@ export async function renderExplanations(root: HTMLElement, params: URLSearchPar
       <div class="verse-grid">${verses}</div>
     </section>
 
-    ${cur.heresies?.length ? `<section class="denied-by" aria-labelledby="denied-h">
-      <h2 id="denied-h" class="small-caps"${taAttr(lang === 'ta')}>${lang === 'ta' ? 'இந்தப் போதனையை மறுக்கும் வேதப்புரட்டுகள்' : 'Heresies that deny this teaching'}</h2>
-      <ul>${cur.heresies.map((h) => `<li><a href="${href('heresies', { h: h.id, t: cur.n })}"${taAttr(heresyIn(h, lang).ta)}>${esc(heresyIn(h, lang).name)}</a></li>`).join('')}</ul>
-      <a class="denied-all" href="${href('heresies', { t: cur.n })}"${taAttr(lang === 'ta')}>${lang === 'ta' ? 'ஒவ்வொன்றும் என்ன போதிக்கிறது என்று வாசியுங்கள் →' : 'Read what each one teaches →'}</a>
-    </section>` : ''}
+    ${heresyList(cur, lang)}
 
     <section class="explore" aria-label="Keep exploring">
       <a class="topic-link" href="${href('topics', { topic: cur.topic.id })}"><span class="small-caps">Topic · ${esc(cur.topic.theme)}</span><span>${esc(cur.topic.title)}</span></a>
@@ -266,7 +294,7 @@ function renderComplete(root: HTMLElement, data: Data): void {
 
 /**
  * The teaching as slides: its title; its illustration (the animation, or else the diagram); one slide per
- * paragraph of "What does this mean?"; the verses; and the heresies that deny it (when there are any).
+ * paragraph of "What does this mean?"; the verses; and related heresies (when there are any).
  * Key words stay linked.
  */
 function deckFor(cur: Teaching, data: Data, lang: Lang, onClose: Deck['onClose']): Deck {
@@ -352,13 +380,23 @@ function deckFor(cur: Teaching, data: Data, lang: Lang, onClose: Deck['onClose']
 
   if (cur.heresies?.length) {
     const H = cur.heresies;
+    const qualified = H.filter((h) => h.qualified).length;
+    const denied = H.length - qualified;
+    const counts = lang === 'ta'
+      ? [denied && `மறுப்பவை ${denied}`, qualified && `${qualifiedLabel(lang)} ${qualified}`]
+      : [denied && `${denied} ${denied === 1 ? 'denial' : 'denials'}`, qualified && `${qualified} with qualifications`];
     slides.push({
       kind: 'heresies',
       html: `<div class="slide-head-row">
           <h2 class="slide-heading"${taAttr(lang === 'ta')}>${lang === 'ta' ? 'வேதப்புரட்டுகள்' : 'Heresies'}</h2>
-          <p class="slide-eyebrow"${taAttr(lang === 'ta')}>${lang === 'ta' ? `இந்தப் போதனையை மறுக்கும் ${H.length} · பழமையானது முதலில்` : `${H.length} that deny this teaching · oldest first`}</p>
+          <p class="slide-eyebrow"${taAttr(lang === 'ta')}>${counts.filter(Boolean).join(' · ')} · ${lang === 'ta' ? 'பழமையானது முதலில்' : 'oldest first'}</p>
         </div>
-        <ul class="slide-heresies" style="grid-template-rows: repeat(${Math.ceil(H.length / 3)}, auto)">${H.map((h) => { const x = heresyIn(h, lang); return `<li><a href="${href('heresies', { h: h.id, t: cur.n })}"${taAttr(x.ta)}><b>${esc(x.name)}</b>${x.year ? `<span>${esc(x.year)}</span>` : ''}</a></li>`; }).join('')}</ul>`,
+        <ul class="slide-heresies" style="grid-template-rows: repeat(${Math.ceil(H.length / 3)}, auto)">${H.map((h) => {
+          const x = heresyIn(h, lang);
+          const label = h.qualified ? qualifiedLabel(lang) : lang === 'ta' ? 'மறுக்கிறது' : 'Denies';
+          const meta = [x.year, qualified && label].filter(Boolean).join(' · ');
+          return `<li><a href="${href('heresies', { h: h.id, t: cur.n, lang })}"${taAttr(x.ta)}><b>${esc(x.name)}</b><span${h.qualified ? ' class="qualified"' : ''}>${esc(meta)}</span></a></li>`;
+        }).join('')}</ul>`,
     });
   }
 
@@ -388,7 +426,18 @@ function deckFor(cur: Teaching, data: Data, lang: Lang, onClose: Deck['onClose']
         : { title: v.label, html: `<p class="bubble-para">${esc(v.text)}</p>`, cite: 'Berean Standard Bible', lang: 'en' };
     }
     if (route === 'heresies') {
-      const h = heresies?.get(q.get('h') || '');
+      const id = q.get('h') || '';
+      const entry = cur.heresies?.find((x) => x.id === id);
+      const reason = entry?.reason?.[lang];
+      if (entry && reason) {
+        const label = entry.qualified ? qualifiedLabel(lang) : lang === 'ta' ? 'மறுக்கிறது' : 'Denies';
+        const lesson = lang === 'ta' ? `போதனை ${cur.n}` : `Teaching ${cur.n}`;
+        return {
+          title: heresyIn(entry, lang).name, meta: `${lesson} · ${label}`,
+          html: `<p class="bubble-para">${esc(reason)}</p>`, lang, wide: true,
+        };
+      }
+      const h = heresies?.get(id);
       if (!h) return null;
       if (lang === 'ta' && h.summary_ta) {
         return {
